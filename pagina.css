@@ -1,0 +1,213 @@
+/* Variables para mantener coherencia de color */
+:root {
+    --primario: #cb1e1e; /* Tono cobre/dorado */
+    --oscuro: #121212;
+    --gris-oscuro: #1f1f1f;
+    --blanco: #e0fee3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--oscuro);
+    color: var(--blanco);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Header & Nav */
+header {
+    background-color: rgba(18, 18, 18, 0.95);
+    padding: 1rem 5%;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--primario);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li a {
+    color: var(--blanco);
+    text-decoration: none;
+    margin-left: 2rem;
+    transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+    color: var(--primario);
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                url('imagen1.jpg') center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: fadeInDown 1s ease;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background-color: var(--primario);
+    color: var(--oscuro);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    margin-top: 1.5rem;
+    transition: transform 0.3s;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+}
+
+/* About Section con Grid */
+.about {
+    padding: 5rem 10%;
+    text-align: center;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.about article {
+    background: var(--gris-oscuro);
+    padding: 2rem;
+    border-bottom: 4px solid var(--primario);
+}
+
+/* Tabla de Horarios */
+.schedule {
+    padding: 5rem 10%;
+    background-color: #1a1a1a;
+}
+
+.table-container {
+    overflow-x: auto;
+    margin-top: 2rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 1rem;
+    border: 1px solid #333;
+    text-align: left;
+}
+
+th {
+    background-color: var(--primario);
+    color: var(--oscuro);
+}
+
+/* Galería Grid */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    height: 300px;
+}
+
+.img-card {
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(50%);
+    transition: 0.5s;
+}
+
+.img-card:hover {
+    filter: grayscale(0%);
+    flex: 2; /* Efecto visual si me acordara utilizar flex pero aquí lo haremos con escala */
+    transform: scale(1.02);
+    z-index: 10;
+}
+
+/* Footer */
+footer {
+    padding: 3rem;
+    text-align: center;
+    background: var(--oscuro);
+}
+
+.socials {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    margin-top: 1rem;
+}
+
+.socials li {
+    margin: 0 1rem;
+}
+
+.socials a {
+    color: var(--primario);
+    text-decoration: none;
+}
+
+@media (max-width: 1024px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        height: auto;
+    }
+    .img-card {
+        height: 250px;
+    }
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; 
+    }
+}
+
+/* Animaciones */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
